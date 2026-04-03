@@ -1,0 +1,76 @@
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-start;
+}
+
+.app-shell__sidebar-rail {
+  position: sticky;
+  top: 0;
+  align-self: flex-start;
+  width: 260px;
+  flex: 0 0 260px;
+  min-width: 260px;
+  height: 100vh;
+  max-height: 100vh;
+  background: var(--surface-elevated);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: width 0.22s ease, flex-basis 0.22s ease, min-width 0.22s ease;
+}
+
+.app-shell__sidebar-rail.is-collapsed {
+  width: 52px;
+  flex: 0 0 52px;
+  min-width: 52px;
+}
+
+.app-shell__column {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.app-shell__body {
+  flex: 1;
+  width: 100%;
+}
+
+.app-shell__body-inner {
+  max-width: var(--layout-max);
+  margin: 0 auto;
+  padding: 0 var(--layout-gutter);
+  width: 100%;
+}
+
+.app-main {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  padding: 1.25rem 0 2rem;
+}
+
+@media (max-width: 900px) {
+  .app-shell__sidebar-rail,
+  .app-shell__sidebar-rail.is-collapsed {
+    position: relative;
+    top: auto;
+    width: 0;
+    flex: 0 0 0;
+    min-width: 0;
+    height: auto;
+    max-height: none;
+    border: none;
+    background: transparent;
+    overflow: visible;
+  }
+
+  .app-shell {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
